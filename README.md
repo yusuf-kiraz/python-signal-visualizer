@@ -1,5 +1,7 @@
 🇹🇷 [Türkçe okuma için buraya tıklayın](README.tr.md)
 
+![Application Screenshot](screenshot.png)
+
 # Signals and Systems — Signal Visualizer
 
 An interactive desktop application built with Python (`CustomTkinter` and `Matplotlib`) for visualizing 20 fundamental and special continuous-time and discrete-time signals in real time.
