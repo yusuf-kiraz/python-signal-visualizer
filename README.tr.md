@@ -1,3 +1,5 @@
+🇬🇧 [Read in English](README.md)
+
 # Sinyaller ve Sistemler — Sinyal Görselleştirici
 
 Python (`CustomTkinter` ve `Matplotlib`) kullanılarak geliştirilmiş, sürekli ve ayrık zamanlı 20 farklı temel/özel sinyali etkileşimli olarak görselleştiren masaüstü uygulaması.
