@@ -1,12 +1,13 @@
+import sys
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.pyplot as plt
 
-from signals import SIGNALS, compute_signal, get_signals_by_category
+from signals import compute_signal, get_signals_by_category
 
+MONO_FONT = "Menlo" if sys.platform == "darwin" else "Consolas" if sys.platform == "win32" else "DejaVu Sans Mono"
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
-
 
 class SignalVisualizerApp(ctk.CTk):
     def __init__(self):
@@ -120,7 +121,7 @@ class SignalVisualizerApp(ctk.CTk):
         self.formula_lbl = ctk.CTkLabel(
             header_frame,
             text="",
-            font=ctk.CTkFont(family="Menlo", size=13),
+            font=ctk.CTkFont(family=MONO_FONT, size=13),
             text_color="#7dd3fc",
             anchor="w",
         )
@@ -232,7 +233,7 @@ class SignalVisualizerApp(ctk.CTk):
         self.ax.spines["bottom"].set_color("#475569")
 
         self.fig.tight_layout()
-        self.canvas.draw()
+        self.canvas.draw_idle()
 
 
 if __name__ == "__main__":

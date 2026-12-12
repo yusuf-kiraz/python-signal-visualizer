@@ -100,7 +100,7 @@ def _eval_gaussian(t: np.ndarray, amp: float, freq: float) -> np.ndarray:
 def _eval_am_signal(t: np.ndarray, amp: float, freq: float) -> np.ndarray:
     mod_freq = max(0.25, 0.25 * freq)
     carrier_freq = 4.0 * freq
-    return amp * (1.0 + 0.5 * np.cos(2.0 * np.pi * mod_freq * t)) * np.cos(2.0 * np.pi * carrier_freq * t)
+    return (amp / 1.5) * (1.0 + 0.5 * np.cos(2.0 * np.pi * mod_freq * t)) * np.cos(2.0 * np.pi * carrier_freq * t)
 
 
 SIGNALS: dict[str, dict] = {
@@ -110,7 +110,7 @@ SIGNALS: dict[str, dict] = {
         "domain": "continuous",
         "kind": "Temel Sinyal • Sürekli",
         "ylim": (-0.8, 5.5),
-        "formula": lambda a, f: f"x(t) ≈ {a:.1f} · δ_w(t)  (w={0.01/max(f,0.25):.2f})",
+        "formula": lambda a, f: f"x(t) ≈ {a:.1f} · δ_w(t)  (w={0.04/max(f,0.25):.2f})",
         "func": _eval_basic_impulse,
     },
     "Birim Basamak u(t)": {
@@ -264,7 +264,7 @@ SIGNALS: dict[str, dict] = {
         "domain": "continuous",
         "kind": "Modüleli • Sürekli",
         "ylim": (-5.5, 5.5),
-        "formula": lambda a, f: f"x(t) = {a:.1f} · [1 + 0.5cos(2π·{max(0.25,0.25*f):.2f}t)] · cos(2π·{4*f:.1f}t)",
+        "formula": lambda a, f: f"x(t) = ({a:.1f}/1.5) · [1 + 0.5cos(2π·{max(0.25,0.25*f):.2f}t)] · cos(2π·{4*f:.1f}t)",
         "func": _eval_am_signal,
     },
 }
